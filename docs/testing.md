@@ -29,8 +29,8 @@ the complete Composer quality check on each resolved graph:
 | --- | --- | --- |
 | 8.3 | 5.4 / 5.4 | 6.4 |
 | 8.3 | 6.4 / 6.4 | 6.4 |
-| 8.4 | 7.0 / 7.0 | 7.4 |
-| 8.5 | 8.0 / 8.0 | 8.1 |
+| 8.4 | 7.x / 7.x | 7.4 |
+| 8.5 | 8.x / 8.x | 8.1 |
 
 ErrorHandler and Serializer admit compatible major versions 5, 6, 7 and 8;
 HttpFoundation admits 6, 7 and 8. Composer's declared patch floors remain
@@ -38,6 +38,9 @@ authoritative, including the HttpFoundation Accept-parser security fixes.
 Matrix selectors intersect those constraints; they do not permit an older
 vulnerable patch. Record the actual locked component versions and native result
 for each run. Selected combinations do not establish every possible solver graph.
+The 7.x and 8.x ErrorHandler/Serializer selectors allow minor releases within
+their existing supported major, so Composer can select security fixes outside
+the retired 7.0 and 8.0 minor lines. HttpFoundation selectors remain unchanged.
 
 ## Direct and process tests
 
