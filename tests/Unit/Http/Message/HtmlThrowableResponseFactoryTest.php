@@ -136,7 +136,18 @@ final class HtmlThrowableResponseFactoryTest extends TestCase
         self::assertStringContainsString('<meta charset="UTF-8">', $body);
         self::assertStringContainsString('<title>503 Service Unavailable</title>', $body);
         self::assertStringContainsString('<style>', $body);
-        self::assertStringContainsString('HTTP 503 <small>Service Unavailable</small>', $body);
+        preg_match(
+            '~<(?:h2|p) class="(?:exception-http|exc-status)">(.*?)</(?:h2|p)>~s',
+            $body,
+            $status,
+        );
+        if (!isset($status[1])) {
+            self::fail('The displayed HTTP status element is missing.');
+        }
+        self::assertSame(
+            'HTTP 503 Service Unavailable',
+            preg_replace('/\s+/', ' ', trim(strip_tags($status[1]))),
+        );
         self::assertStringContainsString('PRIVATE_DEBUG_DIAGNOSTIC', $body);
         self::assertStringContainsString('PRIVATE_DEBUG_PREVIOUS', $body);
         self::assertStringContainsString('RuntimeException', $body);
