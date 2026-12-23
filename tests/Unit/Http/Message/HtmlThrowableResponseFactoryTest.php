@@ -17,6 +17,7 @@ declare(strict_types=1);
 namespace CoiSA\ErrorHandler\Test\Unit\Http\Message;
 
 use CoiSA\ErrorHandler\Http\Message\HtmlThrowableResponseFactory;
+use InvalidArgumentException as InvalidReasonPhrase;
 use Nyholm\Psr7\Factory\Psr17Factory;
 use Nyholm\Psr7\ServerRequest;
 use PHPUnit\Framework\Attributes\CoversClass;
@@ -174,7 +175,7 @@ final class HtmlThrowableResponseFactoryTest extends TestCase
     }
 
     /**
-     * Application reason phrases are escaped as HTML text, including embedded line breaks.
+     * Valid application reason phrases are escaped as HTML text.
      *
      * @param bool $debug the explicitly selected diagnostic mode
      */
@@ -182,7 +183,7 @@ final class HtmlThrowableResponseFactoryTest extends TestCase
     public function testUsesAndEscapesTheApplicationResponseReasonPhrase(bool $debug): void
     {
         $messages = new Psr17Factory();
-        $reason = "Custom <b>public</b> phrase\r\nInjected: no";
+        $reason = 'Custom <b>public</b> phrase';
         $responses = $this->createMock(ResponseFactoryInterface::class);
         $responses->expects(self::once())->method('createResponse')->with(503)
             ->willReturn($messages->createResponse(503, $reason))
@@ -195,9 +196,17 @@ final class HtmlThrowableResponseFactoryTest extends TestCase
         $body = (string) $response->getBody();
 
         self::assertSame($reason, $response->getReasonPhrase());
-        self::assertStringContainsString("Custom &lt;b&gt;public&lt;/b&gt; phrase\r\nInjected: no", $body);
+        self::assertStringContainsString('Custom &lt;b&gt;public&lt;/b&gt; phrase', $body);
         self::assertStringNotContainsString('<b>public</b>', $body);
         self::assertFalse($response->hasHeader('Injected'));
+    }
+
+    /** The real PSR-17 implementation rejects invalid reason phrases before rendering. */
+    public function testResponseFactoryRejectsLineBreaksInTheReasonPhrase(): void
+    {
+        $this->expectException(InvalidReasonPhrase::class);
+
+        (new Psr17Factory())->createResponse(503, "Custom phrase\r\nInjected: no");
     }
 
     /** Every invocation creates independent response and body objects. */
