@@ -80,12 +80,12 @@ jobs:
             serializer: '~6.4.0'
             http-foundation: '~6.4.0'
           - php: '8.4'
-            error-handler: '~7.0.0'
-            serializer: '~7.0.0'
+            error-handler: '^7.0'
+            serializer: '^7.0'
             http-foundation: '~7.4.0'
           - php: '8.5'
-            error-handler: '~8.0.0'
-            serializer: '~8.0.0'
+            error-handler: '^8.0'
+            serializer: '^8.0'
             http-foundation: '~8.1.0'
 
     steps:
