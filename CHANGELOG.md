@@ -7,11 +7,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 The entries for 1.0.0 and 2.0.0 were reconstructed from their published Git tags.
 
-## [3.0.2] - 2026-11-15
+## [3.0.2] - 2026-12-27
 
 ### Changed
 
 - Group Dependabot dependency updates by ecosystem and dependency type. ([#131](https://github.com/coisa/error-handler/pull/131))
+
+### Fixed
+
+- Allow the Symfony 7 and 8 compatibility jobs to resolve secure minor releases
+  within the package's existing supported major versions.
+
+  ([#135](https://github.com/coisa/error-handler/pull/135))
 
 ## [3.0.1] - 2026-10-28
 
