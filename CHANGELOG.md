@@ -7,6 +7,27 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 The entries for 1.0.0 and 2.0.0 were reconstructed from their published Git tags.
 
+## [3.0.2] - 2026-12-27
+
+### Changed
+
+- Group Dependabot dependency updates by ecosystem and dependency type. ([#131](https://github.com/coisa/error-handler/pull/131))
+
+### Fixed
+
+- Check the displayed debug HTTP status and reason across the supported Symfony
+  HTML layouts without coupling the assertion to one nested tag.
+
+- Allow the Symfony 7 and 8 compatibility jobs to resolve secure minor releases
+  within the package's existing supported major versions.
+
+  ([#135](https://github.com/coisa/error-handler/pull/135))
+
+- Use valid custom reason phrases in the HTML renderer tests while separately
+  verifying rejection of line breaks at the PSR-17 boundary.
+
+  ([#141](https://github.com/coisa/error-handler/pull/141))
+
 ## [3.0.1] - 2026-10-28
 
 ### Added
@@ -412,6 +433,7 @@ This version is marked as a prerelease on GitHub.
 
 - A Composer library requiring PHP `^7.1`, with Apache 2.0 licensing.
 
+[3.0.2]: https://github.com/coisa/error-handler/compare/v3.0.1...v3.0.2
 [3.0.1]: https://github.com/coisa/error-handler/compare/v3.0.0...v3.0.1
 [3.0.0]: https://github.com/coisa/error-handler/compare/v2.5.5...v3.0.0
 [2.5.5]: https://github.com/coisa/error-handler/compare/v2.5.4...v2.5.5
