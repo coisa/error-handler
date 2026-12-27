@@ -15,10 +15,18 @@ The entries for 1.0.0 and 2.0.0 were reconstructed from their published Git tags
 
 ### Fixed
 
+- Check the displayed debug HTTP status and reason across the supported Symfony
+  HTML layouts without coupling the assertion to one nested tag.
+
 - Allow the Symfony 7 and 8 compatibility jobs to resolve secure minor releases
   within the package's existing supported major versions.
 
   ([#135](https://github.com/coisa/error-handler/pull/135))
+
+- Use valid custom reason phrases in the HTML renderer tests while separately
+  verifying rejection of line breaks at the PSR-17 boundary.
+
+  ([#141](https://github.com/coisa/error-handler/pull/141))
 
 ## [3.0.1] - 2026-10-28
 
