@@ -43,7 +43,7 @@ known, with no automatic thanks or commit-link substitute.
 The folder contains only valid fragments; contribution instructions live here.
 
 No local changelog installation is required. The workflow supplies its trusted
-Docker runtime on Linux. If you already use the compatible upstream CLI, its
+PHP runtime and compiled PHAR on Linux. If you already use the compatible upstream CLI, its
 `check` and `status --json --source=tags` commands validate and preview the plan.
 Local CLI requirements belong to that tool, not the library's PHP support.
 Local commands leave PR-origin discovery disabled unless
@@ -138,7 +138,7 @@ branch/channel, not a version tag. Minor updates in the `0.x` channel can change
 contracts. Verify the channel's resolved commit and compatible published release
 contract when investigating a run or updating the integration.
 
-Review the [upstream lifecycle contract](https://github.com/php-fast-forward/changelog/blob/v0.3.0/docs/reusable-lifecycle.md)
+Review the [upstream lifecycle contract](https://github.com/php-fast-forward/changelog/blob/v0.7.1/docs/reusable-lifecycle.md)
 before changing the workflow's runtime reference or settings. The caller supplies
 no consumer PHP, Composer or Node runtime and keeps its current Linux runner and
 job-scoped permissions. Do not add privileged execution of PR code.
@@ -148,7 +148,7 @@ changelog status verifies release inputs; it does not run the PHP suite.
 With `GITHUB_TOKEN`, GitHub can require owner approval before workflows on a
 generated PR run. Approve those runs and verify their exact head before merging.
 An optional GitHub App is an application-level authentication choice, described
-in the [upstream guide](https://github.com/php-fast-forward/changelog/blob/v0.3.0/docs/github-app.md).
+in the [upstream guide](https://github.com/php-fast-forward/changelog/blob/v0.7.1/docs/github-app.md).
 This workflow configures no App, secret, repository setting or branch rule.
 
 Central-history maintenance requires the reusable's verified maintain/admin
